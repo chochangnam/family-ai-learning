@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2459c5"><meta name="description" content="우리 가족만의 AI 맞춤 학습 교실">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>우리 가족 AI 학습교실</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#172235;background:#f3f6fb}*{box-sizing:border-box}
+body{margin:0}.wrap{max-width:760px;margin:auto;padding:16px 15px 36px}.top{padding:18px 2px 14px}h1{font-size:25px;margin:0 0 5px}h2{font-size:18px;margin:0 0 13px}.muted{color:#68758a;font-size:13px}
+.panel{background:#fff;border:1px solid #e1e7f0;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 15px #1c355008}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}select,input,textarea{width:100%;padding:12px;border:1px solid #ccd6e4;border-radius:11px;background:#fff;font:inherit;color:#172235}
+button{border:0;border-radius:11px;background:#2459c5;color:white;font:inherit;font-weight:700;padding:12px 15px;min-height:44px}button.secondary{background:#eaf0fb;color:#214b9b}button:disabled{opacity:.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}
+.status{padding:11px;border-radius:11px;background:#edf3ff;color:#254b91;font-size:13px;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}.student{border:1px solid #dce4ef;border-radius:13px;padding:13px;background:white;text-align:left;color:#1c2a3e}.student.active{border:2px solid #2459c5;background:#f2f6ff}.student strong{display:block;font-size:17px}.student small{color:#69778b}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{border:1px solid #e0e6ef;border-radius:12px;padding:12px;background:#fff;text-align:left;color:#23334a}
+.tile b{display:block;margin-top:5px}.hidden{display:none!important}.question{white-space:pre-wrap;line-height:1.75;font-size:16px}.choice{border:1px solid #dce4ef;border-radius:10px;padding:10px;margin:8px 0}.choice input{width:auto;margin-right:8px}
+.tag{display:inline-block;border-radius:20px;background:#edf3ff;color:#31599c;padding:4px 9px;font-size:12px}.feedback{white-space:pre-wrap;line-height:1.7}.metric{font-size:24px;font-weight:800}
+.nav{display:flex;gap:7px;overflow:auto;padding:4px 0 8px}.nav button{white-space:nowrap;flex:1}.foot{font-size:12px;color:#6b7788;line-height:1.6;padding:8px}
+@media(min-width:650px){.wrap{padding-top:25px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap">
+<header class="top"><h1>우리 가족 AI 학습교실</h1><div class="muted">매일 30~40분, 생각하는 힘을 키우는 가족 학습</div></header>
+<div id="connection" class="status">서버 연결 확인 중…</div>
+<section class="panel"><h2>오늘의 학습자</h2><div class="cards">
+<button class="student active" data-grade="초등 5학년"><strong>첫째 · 초5</strong><small>학습 기록과 진도 따로 관리</small></button>
+<button class="student" data-grade="중학교 1학년"><strong>둘째 · 중1</strong><small>학습 기록과 진도 따로 관리</small></button>
+</div><div class="muted" style="margin-top:10px">보호자 계정으로 두 아이의 학습을 관리하는 설계입니다. 실제 온라인 로그인은 배포 단계에서 연결합니다.</div></section>
+<section class="panel"><h2>오늘의 학습 계획</h2>
+<div class="grid"><div><label for="schedule">학습 일정</label><select id="schedule"><option>평일 학습</option><option>주말 학습</option></select></div><div><label for="subject">과목</label><select id="subject"><option>수학·사고력</option><option>국어·독해</option><option>영어</option><option>논리·추론</option></select></div><div><label for="level">난이도</label><select id="level"><option>기본</option><option>응용</option><option>도전</option></select></div><div><label for="mode">학습 방식</label><select id="mode"><option value="new">새 문제</option><option value="review">오답 복습</option></select></div></div>
+<div id="plan" class="status" style="margin-top:12px"></div>
+<div class="actions"><button id="generate">AI 맞춤 문제 만들기</button><button class="secondary" id="report">학습 기록</button></div></section>
+<section id="problemPanel" class="panel hidden"><span class="tag" id="meta"></span><h2 id="title" style="margin-top:10px"></h2><div id="question" class="question"></div><div id="choices"></div>
+<label for="answerInput">내 답</label><input id="answerInput" placeholder="답을 입력하거나 선택하세요">
+<label for="workInput">풀이 과정과 그렇게 생각한 이유</label><textarea id="workInput" rows="4" placeholder="어떤 방법으로 풀었는지 설명해 보세요."></textarea>
+<div class="actions"><button id="submit">답안 평가받기</button><button class="secondary" id="hintBtn">힌트 보기</button></div><div id="hint" class="status hidden" style="margin-top:10px"></div></section>
+<section id="resultPanel" class="panel hidden"><h2>AI 학습 피드백</h2><div id="feedback" class="feedback"></div><div class="actions"><button id="next">다음 문제</button><button class="secondary" id="solutionBtn">모범 해설</button></div><div id="solution" class="status hidden" style="margin-top:10px"></div></section>
+<section id="reportPanel" class="panel hidden"><h2>아이별 학습 기록</h2><div id="reportContent" class="feedback"></div><button class="secondary" id="closeReport" style="margin-top:12px;width:100%">닫기</button></section>
+<section class="panel"><h2>부모 지도 원칙</h2><div class="muted">정답만 확인하지 말고 “왜 그렇게 생각했니?”, “다른 방법도 있을까?”를 물어봐 주세요. 주말에는 독해·역사·문학·서술형 사고 활동을 더 깊게 다룹니다.</div></section>
+<div class="foot">학습 기록은 현재 브라우저에 저장됩니다. 서버 데이터베이스·가족 로그인·기기간 동기화는 아직 연결 전입니다. AI가 만든 문제와 평가는 보호자가 확인해 주세요. 아이의 이름, 학교, 연락처 등 개인정보는 입력하지 마세요.</div>
+</main><script src="/app.js"></script></body></html>

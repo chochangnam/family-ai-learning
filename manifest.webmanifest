@@ -1,0 +1,10 @@
+{
+  "name": "우리 가족 AI 학습교실",
+  "short_name": "가족 AI 학습",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#2459c5",
+  "description": "초5와 중1을 위한 가족 AI 맞춤 학습"
+}
